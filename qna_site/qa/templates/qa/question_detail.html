@@ -6,16 +6,16 @@ TODO: 질문 상세 보기, 답변 목록, 답변 작성 폼을 완성하세요.
 {% block content %}
 
 <!-- TODO: 질문 제목, 내용, 작성자를 표시하세요 -->
-<h2>{{ ______ }}</h2>
-<p>{{ ______ }}</p>
-<p><small>By {{ ______ }} at {{ question.created_at }}</small></p>
+<h2>{{ question.title }}</h2>
+<p>{{ questoin.content }}</p>
+<p><small>By {{ question.author }} at {{ question.created_at }}</small></p>
 
 <hr>
 <h4>Answers</h4>
 <ul class="list-group mb-4">
     <!-- TODO: 답변 목록을 반복 표시하세요 -->
     <!-- 힌트: question.answers.all 사용 -->
-    {% for answer in ______ %}
+    {% for answer in question.answers.all %}
     <li class="list-group-item">
         {{ answer.content }}<br>
         <small class="text-muted">— {{ answer.author.username }} at {{ answer.created_at|date:"Y-m-d H:i" }}</small>
@@ -26,9 +26,9 @@ TODO: 질문 상세 보기, 답변 목록, 답변 작성 폼을 완성하세요.
 </ul>
 
 <!-- TODO: 로그인한 사용자에게만 답변 작성 폼을 표시하세요 -->
-{% if ______ %}
+{% if user.is_authenticated %}
 <h5>Write an Answer</h5>
-<form method="______">
+<form method="post">
     {% csrf_token %}
     <div class="mb-3">
         <textarea name="content" class="form-control" rows="4"

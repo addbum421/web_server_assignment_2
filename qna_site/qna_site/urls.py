@@ -10,13 +10,13 @@ urlpatterns = [
     path('admin/', admin.site.urls),
 
     # TODO: qa 앱의 urls.py를 include하세요 (힌트: include('qa.urls'))
-    path('', ______),
+    path('', include('qa.urls')),
 
     # TODO: 로그인 뷰를 추가하세요
     # 힌트: auth_views.LoginView.as_view(template_name='qa/login.html')
-    path('login/', ______, name='login'),
+    path('login/',  auth_views.LoginView.as_view(template_name='qa/login.html'), name='login'),
 
     # TODO: 로그아웃 뷰를 추가하세요
     # 힌트: auth_views.LogoutView.as_view()
-    path('logout/', ______, name='logout'),
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
 ]

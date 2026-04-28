@@ -20,16 +20,16 @@ from django.contrib.auth.models import User
 
 class Question(models.Model):
     # TODO: 제목 필드 (CharField, max_length=200)
-    title = ______
+    title = models.CharField(max_length=200)
 
     # TODO: 내용 필드 (TextField)
-    content = ______
+    content = models.TextField()
 
     # TODO: 작성자 필드 (ForeignKey → User, on_delete=models.CASCADE)
-    author = ______
+    author = models.ForeignKey(User, on_delete=models.CASCADE)
 
     # TODO: 작성일 필드 (DateTimeField, auto_now_add=True)
-    created_at = ______
+    created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return self.title
@@ -37,16 +37,16 @@ class Question(models.Model):
 
 class Answer(models.Model):
     # TODO: 질문 참조 필드 (ForeignKey → Question, on_delete=models.CASCADE, related_name='answers')
-    question = ______
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
 
     # TODO: 답변 내용 필드 (TextField)
-    content = ______
+    content = models.TextField()
 
     # TODO: 작성자 필드 (ForeignKey → User, on_delete=models.CASCADE)
-    author = ______
+    author = models.ForeignKey(User, on_delete=models.CASCADE)
 
     # TODO: 작성일 필드 (DateTimeField, auto_now_add=True)
-    created_at = ______
+    created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"Answer to {self.question.title} by {self.author.username}"

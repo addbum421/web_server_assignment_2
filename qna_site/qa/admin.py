@@ -6,7 +6,7 @@ from django.contrib import admin
 from .models import Question, Answer
 
 # TODO: Question 모델을 admin에 등록하세요
-______
+admin.site.register(Question)
 
 # TODO: Answer 모델을 admin에 등록하세요
-______
+admin.site.register(Answer)

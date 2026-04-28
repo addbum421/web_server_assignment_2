@@ -14,20 +14,20 @@ TODO: Bootstrap Card 스타일로 질문 목록을 표시하세요.
 <div class="row row-cols-1 row-cols-md-2 g-4">
 
     <!-- TODO: questions를 반복하여 카드를 생성하세요 -->
-    {% for ______ in ______ %}
+    {% for question in questions %}
     <div class="col">
         <div class="card h-100">
             <div class="card-body">
                 <h5 class="card-title">
                     <!-- TODO: 질문 상세 페이지로의 링크를 만드세요 -->
-                    <a href="{% url '______' question.pk %}">{{ question.title }}</a>
+                    <a href="{% url 'question_detail' question.pk %}">{{ question.title }}</a>
                 </h5>
                 <!-- TODO: 질문 내용을 한 줄로 표시하세요 (text-truncate 클래스 사용) -->
-                <p class="card-text ______">{{ question.content }}</p>
+                <p class="card-text text-truncate">{{ question.content }}</p>
             </div>
             <div class="card-footer text-muted">
                 <!-- TODO: 작성자와 작성일을 표시하세요 -->
-                By {{ ______ }} | {{ ______ }}
+                By {{ question.author }} | {{ question.created_at }}
             </div>
         </div>
     </div>

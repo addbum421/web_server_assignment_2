@@ -19,7 +19,7 @@ class Command(BaseCommand):
             if not User.objects.filter(username=username).exists():
                 # TODO: User를 생성하세요
                 # 힌트: User.objects.create_user(username=username, password='test1234')
-                ______
+                User.objects.create_user(username=username, password='test1234')
                 self.stdout.write(f"Created user: {username}")
 
         users = list(User.objects.all())
@@ -106,11 +106,11 @@ class Command(BaseCommand):
             author = random.choice(users)
             # TODO: Question 객체를 생성하세요
             # 힌트: Question.objects.create(title=..., content=..., author=...)
-            q = ______
+            q = Question.objects.create(title=qdata['title'], content=qdata['content'], author=author)
             self.stdout.write(f"Created question: {q.title}")
 
             for ans_content in qdata['answers']:
                 # TODO: Answer 객체를 생성하세요
                 # 힌트: Answer.objects.create(question=q, content=..., author=...)
-                ______
+                Answer.objects.create(question=q, content=ans_content, author=random.choice(users))
                 self.stdout.write(f"  -> Added answer")
